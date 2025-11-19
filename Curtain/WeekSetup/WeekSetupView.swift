@@ -16,6 +16,7 @@ struct WeekSetupView: View {
     @State private var isPushed = false
     @State var isAbleToSendFirebase = false
     @State private var isPopup = false
+    @State var OpenClose = [0,0]
     // let weekSetupController = WeekSetupController.shared
     
     @Environment(\.managedObjectContext) var context
@@ -35,7 +36,10 @@ struct WeekSetupView: View {
                             
                             Button(action: {
                                 setDataToCoreData()
-                                WeekSetupController().sendFirebase(dayTimer: dayTimer)
+                                WeekSetupController().sendFirebase(
+                                    dayTimer: dayTimer,
+                                    OpenClose: OpenClose
+                                )
                                 isPopup = true
                                 isAbleToSendFirebase = false
                                 // TODO: firebase送信処理をする
@@ -163,6 +167,8 @@ struct WeekSetupView: View {
             }
             .onAppear() {
                 setCoreDataToState()
+                OpenClose[0] = UserDefaults.standard.integer(forKey: "Open")
+                OpenClose[1] = UserDefaults.standard.integer(forKey: "Close")
             }
             .onDisappear() {
                 isAbleToSendFirebase = false

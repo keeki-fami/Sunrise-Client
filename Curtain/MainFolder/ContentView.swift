@@ -21,6 +21,9 @@ struct ContentView: View {
                     Tab("WeekSetup", systemImage: "calendar") {
                         WeekSetupView()
                     }
+                    Tab("Open/Close", systemImage: "switch.programmable.square") {
+                        OpenCloseView()
+                    }
                 }
             }
             .navigationTitle("curtain app")
