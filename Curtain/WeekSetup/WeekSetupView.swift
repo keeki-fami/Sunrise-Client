@@ -16,7 +16,7 @@ struct WeekSetupView: View {
     @State private var isPushed = false
     @State var isAbleToSendFirebase = false
     @State private var isPopup = false
-    @State var OpenClose = [0,0]
+    @State var OpenClose = 0
     // let weekSetupController = WeekSetupController.shared
     
     @Environment(\.managedObjectContext) var context
@@ -25,12 +25,18 @@ struct WeekSetupView: View {
         animation: .default
     ) var newItem: FetchedResults<TimerData>
     var body: some View {
-        
+        GeometryReader { geometry in
             ScrollView {
-                VStack(){
-                    
+                
+                VStack(spacing: 0){
+                    Rectangle()
+                        .fill(.clear)
+                        .frame(height: geometry.size.height*0.08)
+                        .ignoresSafeArea(edges: .top)
                     VStack {
                         Text("変えたら押してください")
+                            //.background(Color(red:0, green: 247, blue: 247))
+
                         
                         if isAbleToSendFirebase {
                             
@@ -44,14 +50,16 @@ struct WeekSetupView: View {
                                 isAbleToSendFirebase = false
                                 // TODO: firebase送信処理をする
                             }, label: {
-                                SendButtonView(buttonColor: Color.blue)
+                                SendButtonView(buttonColor:
+                                                Color(red:238/255, green:169/255, blue: 101/255))
                             })
                         } else {
-                            SendButtonView(buttonColor: Color.gray)
+                            SendButtonView(buttonColor: Color(red:100/255, green:100/255, blue: 100/255, opacity: 0.3))
                         }
                         
                     }
-                    .frame(height:100)
+                    //.background(Color(red: 247, green: 247, blue: 247))
+                    .frame(height:150)
                     
                     // MARK: 半モーダルを七個→各ボタンに対し、同一のモーダルの呼び出し
                     Button(action: {
@@ -63,7 +71,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[0],
                             weekday: "日"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -75,7 +83,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[1],
                             weekday: "月"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -87,7 +95,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[2],
                             weekday: "火"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -100,7 +108,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[3],
                             weekday: "水"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -112,7 +120,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[4],
                             weekday: "木"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -124,7 +132,7 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[5],
                             weekday: "金"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     Button(action: {
@@ -136,11 +144,12 @@ struct WeekSetupView: View {
                             Timer: $dayTimer[6],
                             weekday: "土"
                         )
-                        .frame(height:100)
+                        .frame(height:150)
                     })
                     
                     
                 }
+                //.background(Color(red: 220, green: 220, blue: 247))
                 .alert(
                     "送信完了",
                     isPresented: $isPopup
@@ -154,8 +163,10 @@ struct WeekSetupView: View {
                 } message: {
                     Text("firebase realtime databaseに送信完了しました。")
                 }
+                
+                
             }
-
+            .background(Color(red: 242/255, green:242/255, blue:247/255))
             .sheet(isPresented: $isPushed) {
                 WheelView(
                     weekday: weekdayList[modalIndex],
@@ -163,16 +174,17 @@ struct WeekSetupView: View {
                     isShowed: $isPushed,
                     isAbleToSendFirebase: $isAbleToSendFirebase
                 )
-                    .presentationDetents([.medium])
+                .presentationDetents([.medium])
             }
             .onAppear() {
                 setCoreDataToState()
-                OpenClose[0] = UserDefaults.standard.integer(forKey: "Open")
-                OpenClose[1] = UserDefaults.standard.integer(forKey: "Close")
+                OpenClose = UserDefaults.standard.integer(forKey: "Open")
+                OpenClose = UserDefaults.standard.integer(forKey: "Close")
             }
             .onDisappear() {
                 isAbleToSendFirebase = false
             }
+        }
     }
     
     // MARK: set stored data to dayTimer
@@ -225,3 +237,5 @@ struct WeekSetupView: View {
         try? context.save()
     }
 }
+
+

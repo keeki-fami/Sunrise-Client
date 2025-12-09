@@ -27,4 +27,11 @@ class WeekSetupController {
         ])
     }
     
+    func sendFirebaseCurtainOnOff (OpenClose: Int) {
+        self.ref.child("OpenClose").setValue([
+            "openclose":"\(OpenClose)"
+        ])
+        
+    }
+    
 }

@@ -19,29 +19,18 @@ struct OpenCloseView: View {
     ) var newItem: FetchedResults<TimerData>
     var body: some View {
         VStack {
-            Button(action:{
-                openclose = 0
-                UserDefaults.standard.set(openclose, forKey: "openclose")
-                WeekSetupController().sendFirebase(
-                    dayTimer: dayTimer,
-                    OpenClose: openclose
-                )
-                
-            }, label:{
-                Text("open")
-            })
-            .padding()
             
             Button(action:{
-                openclose = 1
+                openclose = 1 - openclose
                 UserDefaults.standard.set(openclose, forKey: "openclose")
-                WeekSetupController().sendFirebase(
-                    dayTimer: dayTimer,
-                    OpenClose: openclose
-                )
+                WeekSetupController().sendFirebaseCurtainOnOff(OpenClose: openclose)
                 
             }, label:{
-                Text("close")
+                if openclose == 1 {
+                    Text("Open")
+                } else {
+                    Text("Close")
+                }
             })
             .padding()
         }
