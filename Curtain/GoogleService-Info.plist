@@ -26,5 +26,7 @@
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
 	<string>1:955430232503:ios:07bd534f6942d5644c0832</string>
+	<key>DATABASE_URL</key>
+	<string>https://curtaintimerdata-default-rtdb.asia-southeast1.firebasedatabase.app</string>
 </dict>
 </plist>

@@ -51,10 +51,10 @@ struct WeekSetupView: View {
                                 // TODO: firebase送信処理をする
                             }, label: {
                                 SendButtonView(buttonColor:
-                                                Color(red:238/255, green:169/255, blue: 101/255))
+                                                Color(red:238/255, green:169/255, blue: 101/255), isButton: isAbleToSendFirebase)
                             })
                         } else {
-                            SendButtonView(buttonColor: Color(red:100/255, green:100/255, blue: 100/255, opacity: 0.3))
+                            SendButtonView(buttonColor: Color(red:217/255, green:217/255, blue: 217/255), isButton: isAbleToSendFirebase)
                         }
                         
                     }
@@ -166,7 +166,7 @@ struct WeekSetupView: View {
                 
                 
             }
-            .background(Color(red: 242/255, green:242/255, blue:247/255))
+            .background(Color(red: 255/255, green:239/255, blue:217/255))
             .sheet(isPresented: $isPushed) {
                 WheelView(
                     weekday: weekdayList[modalIndex],
@@ -178,8 +178,7 @@ struct WeekSetupView: View {
             }
             .onAppear() {
                 setCoreDataToState()
-                OpenClose = UserDefaults.standard.integer(forKey: "Open")
-                OpenClose = UserDefaults.standard.integer(forKey: "Close")
+                OpenClose = UserDefaults.standard.integer(forKey: "openclose")
             }
             .onDisappear() {
                 isAbleToSendFirebase = false

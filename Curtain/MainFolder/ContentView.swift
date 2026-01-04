@@ -25,6 +25,9 @@ struct ContentView: View {
                         Tab("Open/Close", systemImage: "switch.programmable.square") {
                             OpenCloseView()
                         }
+                        Tab("Setting", systemImage: "gear") {
+                            SettingView()
+                        }
                     }
                 }
                 .ignoresSafeArea(edges: .top)
@@ -36,6 +39,8 @@ struct ContentView: View {
                         VStack {
                             Spacer()
                             Text("Sunrise")
+                                .foregroundStyle(.white)
+                                .padding()
                         }
                     }
                     .ignoresSafeArea(edges: .top)
