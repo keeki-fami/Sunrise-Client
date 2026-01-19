@@ -12,7 +12,7 @@ class WeekSetupController {
         url: "https://curtaintimerdata-default-rtdb.asia-southeast1.firebasedatabase.app/"
     ).reference()
     
-    func sendFirebase (dayTimer: [String]) {
+    func sendFirebase (dayTimer: [String], OpenClose:Int) {
         self.ref.child("TimerData").setValue([
             "sunday":"\(dayTimer[0])",
             "monday":"\(dayTimer[1])",
@@ -22,6 +22,17 @@ class WeekSetupController {
             "friday":"\(dayTimer[5])",
             "saturday":"\(dayTimer[6])"
         ])
+        self.ref.child("OpenClose").setValue([
+            "openclose":"\(OpenClose)"
+        ])
+    }
+    
+    func sendFirebaseCurtainOnOff (OpenClose: Int) {
+        print("OpenClose: \(OpenClose)")
+        self.ref.child("OpenClose").setValue([
+            "openclose":"\(OpenClose)"
+        ])
+        
     }
     
 }

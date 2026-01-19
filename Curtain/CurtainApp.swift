@@ -18,6 +18,7 @@ struct CurtainApp: App {
         WindowGroup {
             ContentView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            
         }
     }
 }
@@ -27,9 +28,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
         FirebaseApp.configure()
         
-        var ref: DatabaseReference!
+//        var ref: DatabaseReference!
         Database.database().isPersistenceEnabled = true
-        ref = Database.database().reference()
+//        ref = Database.database().reference()
+//        let refHandle = ref.observe(DataEventType.value, with: { snapshot in
+          
+//        })
         return true
     }
 }
