@@ -55,10 +55,10 @@ struct NextTimerView: View {
                         VStack {
                             Spacer()
                             Text(nextTimerViewModel.nextWeekday)
-                                .font(.system(size: 40, weight: .black, design: .rounded))
+                                .font(.system(size: 40, design: .rounded))
                             Spacer()
                             Text(nextTimerViewModel.nextTime)
-                                .font(.system(size: 50, weight: .black, design: .rounded))
+                                .font(.system(size: 50, design: .rounded))
                             Spacer()
                         }
                     }

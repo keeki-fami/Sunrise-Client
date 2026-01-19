@@ -19,17 +19,16 @@ class OpenCloseViewModel: ObservableObject {
     }
     
     func observeOpenClose() {
-        handle = ref.child("OpenClose").child("openclose").observe(.value) { snapshot in
-            let oc: Int? = snapshot.value as? Int
-            let old_openclose = UserDefaults.standard.integer(forKey: "openclose")
-            UserDefaults.standard.set(oc ?? old_openclose, forKey: "openclose")
-            self.openclose = oc ?? old_openclose
-        }
-    }
-    
-    deinit {
-        if let handle = handle {
-            ref.child("OpenClose").child("openclose").removeObserver(withHandle: handle)
+        handle = ref.child("OpenClose").observe(.value) { snapshot in
+            if let o_c = snapshot.value as? String {
+                if o_c == "0" {
+                    self.openclose = 0
+                    UserDefaults.standard.set(0, forKey: "openclose")
+                } else {
+                    self.openclose = 1
+                    UserDefaults.standard.set(1, forKey: "openclose")
+                }
+            }
         }
     }
     

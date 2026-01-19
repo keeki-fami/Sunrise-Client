@@ -26,7 +26,7 @@ struct OpenCloseView: View {
                 .ignoresSafeArea()
             VStack {
                 
-                if openclose == 1 {
+                if openCloseViewModel.openclose == 1 {
                     Image("OpenClose_CurtainClose")
                         .resizable()
                         .scaledToFit()
@@ -44,9 +44,11 @@ struct OpenCloseView: View {
                 
                 
                 Button(action:{
-                    openclose = 1 - openclose
-                    UserDefaults.standard.set(openclose, forKey: "openclose")
-                    WeekSetupController().sendFirebaseCurtainOnOff(OpenClose: openclose)
+                    openCloseViewModel.openclose = 1 - openCloseViewModel.openclose
+                    UserDefaults.standard.set(openCloseViewModel.openclose, forKey: "openclose")
+                    WeekSetupController().sendFirebaseCurtainOnOff(
+                        OpenClose: openCloseViewModel.openclose
+                    )
                     
                 }, label:{
                     ZStack{
@@ -59,7 +61,7 @@ struct OpenCloseView: View {
                                 .stroke(Color(red: 168/255, green: 168/255, blue: 168/255, opacity: 0.82), lineWidth: 1)
                             )
                             .shadow(color: Color(red: 0,green: 0,blue: 0,opacity: 0.25), radius:4 ,x:0,y:4)
-                        if openclose == 1 {
+                        if openCloseViewModel.openclose == 1 {
                             Text("Open")
                                 .foregroundStyle(.white)
                         } else {
@@ -72,7 +74,7 @@ struct OpenCloseView: View {
             }
             .onAppear() {
                 setCoreDataToState()
-                openclose = UserDefaults.standard.integer(forKey: "openclose")
+                openCloseViewModel.openclose = UserDefaults.standard.integer(forKey: "openclose")
             }
         }
        // }

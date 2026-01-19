@@ -31,7 +31,7 @@ struct WeekButtonView: View {
                     
                     Text("\(Timer)")
                         .font(.custom("title", size: 70))
-                        .shadow(color: .gray, radius: 8,x:0, y: 1)
+                        .shadow(color: Color(red: 0, green:0, blue:0, opacity:0.25), radius: 4, x:0, y: 4)
                         .padding()
                         .foregroundColor(Color(red:230/255, green:230/255, blue: 230/255, opacity: 1))
                     Spacer()
