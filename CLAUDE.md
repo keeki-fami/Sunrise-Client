@@ -32,6 +32,7 @@ Sunrise-Clientに関する作業をする前に必ず本ファイルを確認し
 	- SwiftUI : UIの実装に用いる
 	- grpc-swift2 : gRPC実装用ライブラリ
 	- grpc-swift-protobuf : SwiftProtobufプラグインを使用するために使用
+	- grpc-swift-nio-transport : gRPCの通信路（HTTP/2）の実装として使用
 - テスト：Swift Testing
 - 実行環境
 	- サーバとの通信について
@@ -47,7 +48,7 @@ Sunrise-Clientに関する作業をする前に必ず本ファイルを確認し
 
 すでにプロジェクト内で同一の機能が存在する場合、それらの機能をこの関数にまとめて下さい。
 - setTimer
-	- 設定したタイマー情報をサーバに送信する。POSTメソッドを用いてHTTPSリクエストを送信する。
+	- 設定したタイマー情報を、gRPCを用いてサーバに送信する。
 - openCurtain
 	- カーテンを開くように、サーバにリクエストを行う。もしカーテンがすでに開いている場合、エラーを返す。
 - closeCurtain
@@ -56,6 +57,8 @@ Sunrise-Clientに関する作業をする前に必ず本ファイルを確認し
 	- 現在のバッテリー残量を取得する。
 - nextTimer
 	- 次の開閉時間をサーバに問い合わせる。
+- getTimer
+	- サーバに保存されている曜日ごとのタイマー設定を取得する。
 
 # 4. 実装するエラー
 
@@ -75,8 +78,9 @@ ServerNotResponse : サーバからの応答がない（デバイスが応答し
 - NextTimerView : 次の開閉時間を取得する。この画面でnextTimerの実行を行う
 	- アプリ起動時にはこの画面が表示される。画面の表示時にnextTimerを呼び出す。
 - WeekSetupView : カーテンのタイマー設定のセットアップを行う。setTimerの実行がここで行われる。
+	- 画面の表示時にgetTimerを呼び出し、サーバの設定を読み込む。読み込みに失敗した場合は送信できない。
 - OpenCloseView : カーテンの開閉が行われる。openCurtain, closeCurtainの実行がここで行われる。
-- SettingView : 通信を行うサーバのIPv4アドレスの設定が行われる。
+- SettingView : 通信を行うサーバのIPv4アドレスとポート番号の設定が行われる。ポート番号の初期値は50051。
 ```
 
 ディレクトリ構成は以下の通り、役割ごとの構成とする。
@@ -115,7 +119,13 @@ rsync -au --include="*/" --include="*.proto" --exclude="*" "/プロジェクト�
 ファイルのアクセス権限は、Sunrise-Client下のprotoに対するシンボリックリンクは、すべてwrite権限は与えられていない設定とする。
 また、使用するprotoファイルは、以下の通りである。
 - common/ 以下の全てのprotoファイル
-- server-ckient/ 以下の全てのprotoファイル
+- server-client/ 以下の全てのprotoファイル
+
+実装は、Xcodeのビルドフェーズ「Sync and Generate Protos」で行う。
+- `../proto/` の上記ファイルを `Protos/` にrsyncで同期し、同期したprotoファイルの書き込み権限を外す。
+- Homebrewの `protoc`、`protoc-gen-swift`、`protoc-gen-grpc-swift-2` で、`Curtain/Generated/` にSwiftコードを生成する（クライアント用のコードのみ）。
+- `Curtain/Generated/` 以下は自動生成のため、直接編集しない。
+
 # 7. その他
 
 その他についてのルールは、全体のプロジェクトのルートにあるCLAUDE.mdを参照して下さい。

@@ -7,21 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		94001E112EA7564800F81D22 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 94001E102EA7564800F81D22 /* FirebaseAnalytics */; };
-		94001E132EA7564800F81D22 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 94001E122EA7564800F81D22 /* FirebaseDatabase */; };
-		9422A3AE2EA5054C003694E4 /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = 9422A3AD2EA5054C003694E4 /* RxCocoa */; };
-		9422A3B02EA5054C003694E4 /* RxRelay in Frameworks */ = {isa = PBXBuildFile; productRef = 9422A3AF2EA5054C003694E4 /* RxRelay */; };
-		9422A3B22EA5054C003694E4 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 9422A3B12EA5054C003694E4 /* RxSwift */; };
+		5E1A0C000000000000000021 /* GRPCCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E1A0C000000000000000011 /* GRPCCore */; };
+		5E1A0C000000000000000022 /* GRPCProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 5E1A0C000000000000000012 /* GRPCProtobuf */; };
+		5E1A0C000000000000000023 /* GRPCNIOTransportHTTP2 in Frameworks */ = {isa = PBXBuildFile; productRef = 5E1A0C000000000000000013 /* GRPCNIOTransportHTTP2 */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E1A0C00000000000000004B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94A4DA652EA3A287004B617E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94A4DA6C2EA3A287004B617E;
+			remoteInfo = Curtain;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		94A4DA6D2EA3A287004B617E /* Curtain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Curtain.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E1A0C000000000000000043 /* CurtainTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CurtainTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		94A4DA6F2EA3A287004B617E /* Curtain */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Curtain;
+			sourceTree = "<group>";
+		};
+		5E1A0C000000000000000042 /* CurtainTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CurtainTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -31,11 +45,16 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				94001E132EA7564800F81D22 /* FirebaseDatabase in Frameworks */,
-				9422A3B22EA5054C003694E4 /* RxSwift in Frameworks */,
-				9422A3B02EA5054C003694E4 /* RxRelay in Frameworks */,
-				94001E112EA7564800F81D22 /* FirebaseAnalytics in Frameworks */,
-				9422A3AE2EA5054C003694E4 /* RxCocoa in Frameworks */,
+				5E1A0C000000000000000021 /* GRPCCore in Frameworks */,
+				5E1A0C000000000000000022 /* GRPCProtobuf in Frameworks */,
+				5E1A0C000000000000000023 /* GRPCNIOTransportHTTP2 in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E1A0C000000000000000045 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				94A4DA6F2EA3A287004B617E /* Curtain */,
+				5E1A0C000000000000000042 /* CurtainTests */,
 				94A4DA6E2EA3A287004B617E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				94A4DA6D2EA3A287004B617E /* Curtain.app */,
+				5E1A0C000000000000000043 /* CurtainTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -65,6 +86,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 94A4DA7D2EA3A288004B617E /* Build configuration list for PBXNativeTarget "Curtain" */;
 			buildPhases = (
+				5E1A0C000000000000000031 /* Sync and Generate Protos */,
 				94A4DA692EA3A287004B617E /* Sources */,
 				94A4DA6A2EA3A287004B617E /* Frameworks */,
 				94A4DA6B2EA3A287004B617E /* Resources */,
@@ -78,15 +100,36 @@
 			);
 			name = Curtain;
 			packageProductDependencies = (
-				9422A3AD2EA5054C003694E4 /* RxCocoa */,
-				9422A3AF2EA5054C003694E4 /* RxRelay */,
-				9422A3B12EA5054C003694E4 /* RxSwift */,
-				94001E102EA7564800F81D22 /* FirebaseAnalytics */,
-				94001E122EA7564800F81D22 /* FirebaseDatabase */,
+				5E1A0C000000000000000011 /* GRPCCore */,
+				5E1A0C000000000000000012 /* GRPCProtobuf */,
+				5E1A0C000000000000000013 /* GRPCNIOTransportHTTP2 */,
 			);
 			productName = Curtain;
 			productReference = 94A4DA6D2EA3A287004B617E /* Curtain.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5E1A0C000000000000000041 /* CurtainTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E1A0C000000000000000047 /* Build configuration list for PBXNativeTarget "CurtainTests" */;
+			buildPhases = (
+				5E1A0C000000000000000044 /* Sources */,
+				5E1A0C000000000000000045 /* Frameworks */,
+				5E1A0C000000000000000046 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E1A0C00000000000000004A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E1A0C000000000000000042 /* CurtainTests */,
+			);
+			name = CurtainTests;
+			packageProductDependencies = (
+			);
+			productName = CurtainTests;
+			productReference = 5E1A0C000000000000000043 /* CurtainTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -101,6 +144,10 @@
 					94A4DA6C2EA3A287004B617E = {
 						CreatedOnToolsVersion = 26.0;
 					};
+					5E1A0C000000000000000041 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 94A4DA6C2EA3A287004B617E;
+					};
 				};
 			};
 			buildConfigurationList = 94A4DA682EA3A287004B617E /* Build configuration list for PBXProject "Curtain" */;
@@ -113,8 +160,9 @@
 			mainGroup = 94A4DA642EA3A287004B617E;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				9422A3AC2EA5045D003694E4 /* XCRemoteSwiftPackageReference "RxSwift" */,
-				94001E0F2EA7564800F81D22 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				5E1A0C000000000000000001 /* XCRemoteSwiftPackageReference "grpc-swift-2" */,
+				5E1A0C000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */,
+				5E1A0C000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 94A4DA6E2EA3A287004B617E /* Products */;
@@ -122,6 +170,7 @@
 			projectRoot = "";
 			targets = (
 				94A4DA6C2EA3A287004B617E /* Curtain */,
+				5E1A0C000000000000000041 /* CurtainTests */,
 			);
 		};
 /* End PBXProject section */
@@ -134,7 +183,42 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5E1A0C000000000000000046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5E1A0C000000000000000031 /* Sync and Generate Protos */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Sync and Generate Protos";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Curtain/Generated/common/error.pb.swift",
+				"$(SRCROOT)/Curtain/Generated/common/type.pb.swift",
+				"$(SRCROOT)/Curtain/Generated/server-client/server-client.pb.swift",
+				"$(SRCROOT)/Curtain/Generated/common/error.grpc.swift",
+				"$(SRCROOT)/Curtain/Generated/common/type.grpc.swift",
+				"$(SRCROOT)/Curtain/Generated/server-client/server-client.grpc.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\n# Homebrew の protoc / protoc-gen-swift / protoc-gen-grpc-swift-2 を使用する\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:${PATH}\"\n\nPROTO_SRC=\"${SRCROOT}/../proto\"\nPROTO_DST=\"${SRCROOT}/Protos\"\nGEN_DIR=\"${SRCROOT}/Curtain/Generated\"\nTMP_DIR=\"${DERIVED_FILE_DIR}/GeneratedProtos\"\n\nfor tool in protoc protoc-gen-swift protoc-gen-grpc-swift-2; do\n  if ! command -v \"${tool}\" >/dev/null 2>&1; then\n    echo \"error: ${tool} が見つかりません。brew install protobuf swift-protobuf protoc-gen-grpc-swift でインストールしてください。\"\n    exit 1\n  fi\ndone\n\n# プロジェクト外の proto を同期する（common/ と server-client/ のみ）\nfor dir in common server-client; do\n  mkdir -p \"${PROTO_DST}/${dir}\"\n  rsync -au --include=\"*/\" --include=\"*.proto\" --exclude=\"*\" \"${PROTO_SRC}/${dir}/\" \"${PROTO_DST}/${dir}/\"\ndone\n# 同期した proto は編集させないため書き込み権限を外す\nfind \"${PROTO_DST}\" -type f -name \"*.proto\" -exec chmod a-w {} +\n\n# Swift コードを一時ディレクトリに生成し、内容が変わったファイルだけ Curtain/Generated に反映する\n# （変更のないファイルは更新しないため、毎回の再コンパイルを避けられる）\nrm -rf \"${TMP_DIR}\"\nmkdir -p \"${TMP_DIR}\" \"${GEN_DIR}\"\ncd \"${PROTO_DST}\"\nprotoc -I . \\\n  --swift_out=\"${TMP_DIR}\" \\\n  --grpc-swift-2_out=Client=true,Server=false:\"${TMP_DIR}\" \\\n  common/*.proto server-client/*.proto\nrsync -rc --delete \"${TMP_DIR}/\" \"${GEN_DIR}/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		94A4DA692EA3A287004B617E /* Sources */ = {
@@ -144,7 +228,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5E1A0C000000000000000044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5E1A0C00000000000000004A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94A4DA6C2EA3A287004B617E /* Curtain */;
+			targetProxy = 5E1A0C00000000000000004B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		94A4DA7B2EA3A288004B617E /* Debug */ = {
@@ -266,6 +365,8 @@
 		94A4DA7E2EA3A288004B617E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
@@ -311,6 +412,8 @@
 		94A4DA7F2EA3A288004B617E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
@@ -353,6 +456,58 @@
 			};
 			name = Release;
 		};
+		5E1A0C000000000000000048 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LMUVG7YFCW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keeki.CurtainTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Curtain.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Curtain";
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		5E1A0C000000000000000049 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LMUVG7YFCW;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keeki.CurtainTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Curtain.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Curtain";
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -374,52 +529,59 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		5E1A0C000000000000000047 /* Build configuration list for PBXNativeTarget "CurtainTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1A0C000000000000000048 /* Debug */,
+				5E1A0C000000000000000049 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		94001E0F2EA7564800F81D22 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+		5E1A0C000000000000000001 /* XCRemoteSwiftPackageReference "grpc-swift-2" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			repositoryURL = "https://github.com/grpc/grpc-swift-2";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 12.4.0;
+				minimumVersion = 2.4.4;
 			};
 		};
-		9422A3AC2EA5045D003694E4 /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+		5E1A0C000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ReactiveX/RxSwift";
+			repositoryURL = "https://github.com/grpc/grpc-swift-protobuf";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 6.9.0;
+				minimumVersion = 2.5.0;
+			};
+		};
+		5E1A0C000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/grpc/grpc-swift-nio-transport";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.13.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		94001E102EA7564800F81D22 /* FirebaseAnalytics */ = {
+		5E1A0C000000000000000011 /* GRPCCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 94001E0F2EA7564800F81D22 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
+			package = 5E1A0C000000000000000001 /* XCRemoteSwiftPackageReference "grpc-swift-2" */;
+			productName = GRPCCore;
 		};
-		94001E122EA7564800F81D22 /* FirebaseDatabase */ = {
+		5E1A0C000000000000000012 /* GRPCProtobuf */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 94001E0F2EA7564800F81D22 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseDatabase;
+			package = 5E1A0C000000000000000002 /* XCRemoteSwiftPackageReference "grpc-swift-protobuf" */;
+			productName = GRPCProtobuf;
 		};
-		9422A3AD2EA5054C003694E4 /* RxCocoa */ = {
+		5E1A0C000000000000000013 /* GRPCNIOTransportHTTP2 */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 9422A3AC2EA5045D003694E4 /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxCocoa;
-		};
-		9422A3AF2EA5054C003694E4 /* RxRelay */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9422A3AC2EA5045D003694E4 /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxRelay;
-		};
-		9422A3B12EA5054C003694E4 /* RxSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9422A3AC2EA5045D003694E4 /* XCRemoteSwiftPackageReference "RxSwift" */;
-			productName = RxSwift;
+			package = 5E1A0C000000000000000003 /* XCRemoteSwiftPackageReference "grpc-swift-nio-transport" */;
+			productName = GRPCNIOTransportHTTP2;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
